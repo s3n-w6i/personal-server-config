@@ -1,4 +1,4 @@
-x-immich-server-version: &immich_server_version ghcr.io/immich-app/immich-server:v3.3.0
+x-immich-server-version: &immich_server_version ghcr.io/immich-app/immich-server:v3.3.5
 
 services:
   immich-server:
