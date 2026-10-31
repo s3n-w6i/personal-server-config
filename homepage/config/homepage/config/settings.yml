@@ -11,6 +11,10 @@ layout:
     tab: Services
     style: row
     columns: 4
+  Medien:
+    tab: Services
+    style: row
+    columns: 4
   Sonstige:
     tab: Services
     style: row
