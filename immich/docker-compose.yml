@@ -1,4 +1,4 @@
-x-immich-server-version: &immich_server_version ghcr.io/immich-app/immich-server:v3.3.5
+x-immich-server-version: &immich_server_version ghcr.io/immich-app/immich-server:v3
 
 services:
   immich-server:
@@ -25,6 +25,8 @@ services:
       - web
       - redis
       - db
+    security_opt:
+      - no-new-privileges:true
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=web"
@@ -57,6 +59,8 @@ services:
     restart: always
     networks:
       - redis
+    security_opt:
+      - no-new-privileges:true
 
   db:
     image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23
@@ -72,6 +76,8 @@ services:
     restart: always
     networks:
       - db
+    security_opt:
+      - no-new-privileges:true
 
 volumes:
   immich_data:
