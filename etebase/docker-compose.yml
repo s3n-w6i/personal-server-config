@@ -1,24 +1,20 @@
 services:
 
   etebase:
-    image: victorrds/etesync:alpine
+    build:
+      context: .
+      dockerfile: etebase.Dockerfile
     restart: always
     volumes:
       - etebase-data:/data:rw
     networks:
       - web
     environment:
-      SERVER: http-socket
-      SUPER_USER: admin
-      SUPER_PASS_FILE: /run/secrets/etebase_admin-password
-      DB_ENGINE: sqlite
-      ALLOWED_HOSTS: ${DOMAINS_ETEBASE}.${DOMAINS_BASE},www.${DOMAINS_ETEBASE}.${DOMAINS_BASE}
-    secrets:
-      - etebase_admin-password
+      ETEBASE_ALLOWED_HOST: ${DOMAINS_ETEBASE}.${DOMAINS_BASE}
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=web"
-      - "traefik.http.services.etebase-web.loadbalancer.server.url=http://etebase:3735"
+      - "traefik.http.services.etebase-web.loadbalancer.server.url=http://etebase:8000"
       # HTTP
       - "traefik.http.routers.etebase-web.rule=Host(`${DOMAINS_ETEBASE}.${DOMAINS_BASE}`) || Host(`www.${DOMAINS_ETEBASE}.${DOMAINS_BASE}`)"
       - "traefik.http.routers.etebase-web.entrypoints=web"
@@ -44,7 +40,3 @@ networks:
 
 volumes:
   etebase-data:
-
-secrets:
-  etebase_admin-password:
-    file: ../secrets/etebase_admin-password
